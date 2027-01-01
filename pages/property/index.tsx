@@ -1,3 +1,4 @@
+import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
 import withLayoutBasic from "@/libs/components/layout/LayoutBasic";
 import Filter from "@/libs/components/property/Filter";
 import PropertyCard from "@/libs/components/property/PropertyCard";
@@ -15,7 +16,12 @@ import { NextPage } from "next";
 import { useState } from "react";
 
 const PropertyList: NextPage = () => {
+	const device = useDeviceDetect();
 	const [properties, setProperties] = useState<number[]>([1, 2, 3, 4, 5, 6]);
+
+	if (device === "mobile") {
+		return <Stack>PROPERTY LIST MOBILE</Stack>;
+	}
 
 	return (
 		<div id="property-list-page" style={{ position: "relative" }}>

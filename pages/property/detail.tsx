@@ -1,8 +1,14 @@
+import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
 import withLayoutBasic from "@/libs/components/layout/LayoutBasic";
 import { Container, Stack } from "@mui/material";
 
 const PropertyDetail = () => {
-    return <Container>Detail List</Container>;
+    const device = useDeviceDetect();
+    if (device === "mobile") {
+        return <Stack>PROPERTY DETAIL MOBILE</Stack>;
+    }
+
+    return <Container>PROPERTY DETAIL</Container>;
 };
 
 export default withLayoutBasic(PropertyDetail);
