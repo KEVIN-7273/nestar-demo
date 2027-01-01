@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Stack, Box } from '@mui/material';
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 import { Swiper, SwiperSlide } from 'swiper/react';
+//@ts-ignore
+import { Navigation } from 'swiper';
 import TopAgentCard from './TopAgentCard';
 
 const TopAgents = ({ initialInput = [1, 2, 3, 4, 5, 6, 7], ...props }: any) => {
@@ -28,6 +30,7 @@ const TopAgents = ({ initialInput = [1, 2, 3, 4, 5, 6, 7], ...props }: any) => {
 					</Box>
 					<Box className={'card-wrapper'}>
 						<Swiper
+							modules={[Navigation]}
 							className={'top-agents-swiper'}
 							slidesPerView={'auto'}
 							spaceBetween={29}

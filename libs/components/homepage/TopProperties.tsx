@@ -3,6 +3,8 @@ import { Stack, Box } from '@mui/material';
 import WestIcon from '@mui/icons-material/West';
 import EastIcon from '@mui/icons-material/East';
 import { Swiper, SwiperSlide } from 'swiper/react';
+//@ts-ignore
+import { Navigation, Pagination } from 'swiper';
 import TopPropertyCard from './TopPropertyCard';
 
 const TopProperties = ({ initialInput = [1, 2, 3, 4, 5, 6, 7], ...props }: any) => {
@@ -29,6 +31,7 @@ const TopProperties = ({ initialInput = [1, 2, 3, 4, 5, 6, 7], ...props }: any) 
 				{/* Swiper Carousel */}
 				<Stack className="card-box">
 					<Swiper
+						modules={[Navigation, Pagination]}
 						className="top-property-swiper"
 						slidesPerView="auto"
 						spaceBetween={15}
